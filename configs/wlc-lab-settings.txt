@@ -1,0 +1,49 @@
+# Cisco WLC-2504 Packet Tracer lab - settings reference
+# Secrets are placeholders. Replace CHANGE_ME_* with your own values.
+
+## Controller (WLC-2504)
+Software version shown        : 8.3.111.0
+Initial config interface      : Service port (temporary 192.168.1.1 during first-time setup)
+Management IP                 : 192.168.1.2
+Subnet mask                   : 255.255.255.0
+Default gateway               : 192.168.1.1
+DNS server                    : 4.4.4.4
+Web interface                 : https://192.168.1.2
+Admin user                    : CHANGE_ME_ADMIN_USER
+Admin password                : CHANGE_ME_ADMIN_PASSWORD
+802.11a / 802.11b/g           : enabled / enabled
+
+## Management PC (PC3)
+IPv4 / mask / gateway / DNS   : 192.168.1.10 / 255.255.255.0 / 192.168.1.1 / 4.4.4.4
+(During first setup PC3 uses an address in the service-port subnet; see docs/setup.md.)
+
+## DHCP server (Server-PT)
+Server address                : 192.168.1.5 / 255.255.255.0, gateway 192.168.1.1, DNS 4.4.4.4
+Service / interface           : DHCP on, FastEthernet0
+Pool name                     : serverPool
+Default gateway               : 192.168.1.1
+DNS server                    : 4.4.4.4
+Start IP address / mask       : 192.168.1.20 / 255.255.255.0
+Maximum number of users       : 200
+TFTP server                   : 0.0.0.0
+WLC address                   : 192.168.1.2
+
+## Access points (AIR-CAP3702I-A-K9)
+Global settings               : Gateway/DNS IPv4 = DHCP
+WLC tab, primary controller   : 192.168.1.2 (if not discovered automatically)
+Expected leases               : AP1 192.168.1.20, AP2 192.168.1.21
+
+## WLAN
+WLAN ID / type                : 1 / WLAN
+Profile name / SSID           : CHANGE_ME_SSID
+Status                        : Enabled
+Interface/group               : management
+Layer 2 security              : WPA+WPA2, WPA2 policy, AES
+Auth key management           : PSK enabled
+Pass phrase                   : CHANGE_ME_WPA2_PASSPHRASE
+
+## Clients (Laptop1, Laptop2, Smartphone0, Smartphone1)
+Laptop module                 : WPC300N (replace the wired module)
+Wireless0 SSID                : CHANGE_ME_SSID
+Authentication                : WPA2-PSK, pass phrase CHANGE_ME_WPA2_PASSPHRASE, AES
+IP configuration              : DHCP
